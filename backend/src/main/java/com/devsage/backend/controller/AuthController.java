@@ -1,7 +1,9 @@
 
 package com.devsage.backend.controller;
 
+import com.devsage.backend.dto.request.LoginRequest;
 import com.devsage.backend.dto.request.RegistrationRequest;
+import com.devsage.backend.dto.response.LoginResponse;
 import com.devsage.backend.dto.response.UserResponse;
 import com.devsage.backend.service.UserService;
 
@@ -10,6 +12,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 
 @RestController
 @RequestMapping("/api/auth")
@@ -31,4 +34,15 @@ public class AuthController {
                 .status(HttpStatus.CREATED)
                 .body(response);
     }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(
+            @Valid @RequestBody LoginRequest request
+   ) {
+        LoginResponse response = userService.login(request);
+
+        return ResponseEntity.ok(response);
+    }
 }
+
+
